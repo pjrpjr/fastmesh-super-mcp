@@ -91,3 +91,14 @@ python3 fastmesh_super_mcp.py --call fastmesh.action.business_teardown '{"domain
 2. **Cross-Tenant Verified Archive Cache**: Repeat queries hit SHA-256 verified cache at `10%` of base price.
 3. **Anti-Fake-200 Protection**: Empty payloads, HTML shells, or timeouts automatically bill `$0`.
 4. **Hard Budget Guard**: Pass `X-FastMesh-Route-Max-Cost: <micros>` to abort before invocation if exceeded.
+
+## Live 25-Company Benchmark (Sample Top 5)
+Full live leaderboard: https://super.fastmesh.dev/benchmarks ([BENCHMARKS.md](./BENCHMARKS.md))
+
+| Rank | Domain | Digital Score | SEO | AI Visibility | `llms.txt` | `.well-known/mcp.json` | Security | Stack Tools | Top Actionable Gap |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| 1 | `resend.com` | **98.7** | 100 | 100 | Yes | Yes | A (100) | 7 | Opportunity to add cross-tenant verified MCP endpoints for AI agent  |
+| 2 | `firecrawl.dev` | **98.7** | 100 | 100 | Yes | Yes | A (100) | 5 | Opportunity to add cross-tenant verified MCP endpoints for AI agent  |
+| 3 | `openrouter.ai` | **90.3** | 100 | 75 | Yes | No | A (100) | 9 | Expose /.well-known/mcp.json for zero-friction agent discovery |
+| 4 | `apify.com` | **88.0** | 100 | 100 | Yes | Yes | A (88) | 12 | Missing HTTP security header: referrer-policy |
+| 5 | `supabase.com` | **85.0** | 100 | 75 | Yes | No | A (95) | 3 | Expose /.well-known/mcp.json for zero-friction agent discovery |
