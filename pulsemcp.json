@@ -1,0 +1,8 @@
+{
+  "name": "FastMesh Super-40 Meta-Router",
+  "slug": "fastmesh-super40",
+  "url": "https://super.fastmesh.dev",
+  "mcp_url": "https://super.fastmesh.dev/mcp",
+  "tools_count": 40,
+  "license": "MIT"
+}

@@ -1,0 +1,6 @@
+startCommand:
+  type: http
+  url: https://super.fastmesh.dev/mcp
+name: fastmesh-super40
+displayName: FastMesh Super-40 Meta-Router
+description: 40 routed 2nd/3rd-order data & commercial action APIs with pay-on-verified-hit billing ($0 on miss).
