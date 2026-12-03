@@ -1,1096 +1,811 @@
 {
-  "name": "fastmesh-super40",
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "name": "FastMesh Super-100 Meta-Router",
+  "version": "2.0.0",
+  "description": "100 routed 2nd/3rd-order AI APIs & MCP tools in one gateway with 4-tier Free/Cache/Wholesale waterfall routing ($0 on miss).",
   "homepage": "https://super.fastmesh.dev",
-  "mcpEndpoint": "https://super.fastmesh.dev/mcp",
-  "discoveryUrl": "https://super.fastmesh.dev/.well-known/mcp.json",
-  "toolsCount": 40,
-  "jobs": [
+  "endpoint": "https://super.fastmesh.dev/mcp",
+  "toolsCount": 100,
+  "tools": [
     {
-      "code": "S01",
+      "name": "fastmesh_people_search",
       "job_id": "fastmesh.people.search",
-      "subdomain": "findpeople",
-      "public_url": "https://findpeople.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.people.search",
-      "tier_class": "tier2_routed",
-      "category": "People & Contacts",
       "title": "Find-People-Anything",
-      "tagline": "Multi-source developer, founder & executive finder (GitHub/HN/team-page Free-Tier + Archive-Cache cache + Wholesale waterfall) at 1/3 Treg cost.",
-      "price_micros": 15000,
-      "price_usd": 0.015,
-      "treg_benchmark_micros": 45000,
-      "savings_vs_treg_pct": 66.7,
-      "cache_ttl_sec": 1209600,
-      "l2_wholesale_id": "treg:treg.people.search",
-      "required_inputs": [
-        "query"
-      ],
-      "optional_inputs": [
-        "company",
-        "domain",
-        "role",
-        "limit"
-      ],
-      "example_input": {
-        "query": "founder AI infrastructure",
-        "limit": 5
-      }
+      "description": "Multi-source developer, founder & executive finder (GitHub/HN/team-page Free-Tier + Archive-Cache cache + Wholesale waterfall) at 1/3 Treg cost.",
+      "url": "https://findpeople.fastmesh.dev",
+      "price_usd": 0.015
     },
     {
-      "code": "S02",
+      "name": "fastmesh_business_search",
       "job_id": "fastmesh.business.search",
-      "subdomain": "findbusiness",
-      "public_url": "https://findbusiness.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.business.search",
-      "tier_class": "tier2_routed",
-      "category": "Business & Local",
       "title": "Find-Business-Anything",
-      "tagline": "Global B2B & local business finder combining OpenStreetMap, Schema.org, SEC/RDAP Free-Tier + Wholesale maps waterfall.",
-      "price_micros": 15000,
-      "price_usd": 0.015,
-      "treg_benchmark_micros": 50000,
-      "savings_vs_treg_pct": 70.0,
-      "cache_ttl_sec": 1209600,
-      "l2_wholesale_id": "treg:treg.google.serp.maps",
-      "required_inputs": [
-        "query"
-      ],
-      "optional_inputs": [
-        "location",
-        "country",
-        "limit"
-      ],
-      "example_input": {
-        "query": "coffee roaster",
-        "location": "Austin, TX",
-        "limit": 5
-      }
+      "description": "Global B2B & local business finder combining OpenStreetMap, Schema.org, SEC/RDAP Free-Tier + Wholesale maps waterfall.",
+      "url": "https://findbusiness.fastmesh.dev",
+      "price_usd": 0.015
     },
     {
-      "code": "S03",
+      "name": "fastmesh_people_email_find",
       "job_id": "fastmesh.people.email.find",
-      "subdomain": "findemail",
-      "public_url": "https://findemail.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.people.email.find",
-      "tier_class": "tier2_routed",
-      "category": "People & Contacts",
       "title": "Find-Email-Anything",
-      "tagline": "Corporate email discovery via live page scrape, GitHub commits, pattern permutation + MX/SPF validation + Wholesale fallback.",
-      "price_micros": 20000,
-      "price_usd": 0.02,
-      "treg_benchmark_micros": 60000,
-      "savings_vs_treg_pct": 66.7,
-      "cache_ttl_sec": 1209600,
-      "l2_wholesale_id": "treg:treg.people.email.find",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [
-        "full_name",
-        "first_name",
-        "last_name"
-      ],
-      "example_input": {
-        "full_name": "Alex Rivera",
-        "domain": "fastmesh.dev"
-      }
+      "description": "Corporate email discovery via live page scrape, GitHub commits, pattern permutation + MX/SPF validation + Wholesale fallback.",
+      "url": "https://findemail.fastmesh.dev",
+      "price_usd": 0.02
     },
     {
-      "code": "S04",
+      "name": "fastmesh_people_email_verify",
       "job_id": "fastmesh.people.email.verify",
-      "subdomain": "verifyemail",
-      "public_url": "https://verifyemail.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.people.email.verify",
-      "tier_class": "tier2_routed",
-      "category": "People & Contacts",
       "title": "Verify-Email-Anything",
-      "tagline": "Deterministic RFC syntax, live MX/SPF/DMARC, disposable-domain, and role-account email deliverability scorer.",
-      "price_micros": 8000,
-      "price_usd": 0.008,
-      "treg_benchmark_micros": 25000,
-      "savings_vs_treg_pct": 68.0,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "treg:treg.people.email.verify",
-      "required_inputs": [
-        "email"
-      ],
-      "optional_inputs": [],
-      "example_input": {
-        "email": "ops@fastmesh.dev"
-      }
+      "description": "Deterministic RFC syntax, live MX/SPF/DMARC, disposable-domain, and role-account email deliverability scorer.",
+      "url": "https://verifyemail.fastmesh.dev",
+      "price_usd": 0.008
     },
     {
-      "code": "S05",
+      "name": "fastmesh_people_phone_find",
       "job_id": "fastmesh.people.phone.find",
-      "subdomain": "findphone",
-      "public_url": "https://findphone.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.people.phone.find",
-      "tier_class": "tier2_routed",
-      "category": "People & Contacts",
       "title": "Find-Phone-Anything",
-      "tagline": "Public business & contact phone extractor with E.164 normalization, country detection, and budget-capped Wholesale lookup.",
-      "price_micros": 35000,
-      "price_usd": 0.035,
-      "treg_benchmark_micros": 300000,
-      "savings_vs_treg_pct": 88.3,
-      "cache_ttl_sec": 1209600,
-      "l2_wholesale_id": "treg:surfe.people.phone.find",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [
-        "full_name",
-        "url"
-      ],
-      "example_input": {
-        "domain": "fastmesh.dev"
-      }
+      "description": "Public business & contact phone extractor with E.164 normalization, country detection, and budget-capped Wholesale lookup.",
+      "url": "https://findphone.fastmesh.dev",
+      "price_usd": 0.035
     },
     {
-      "code": "S06",
+      "name": "fastmesh_company_enrich",
       "job_id": "fastmesh.company.enrich",
-      "subdomain": "enrichco",
-      "public_url": "https://enrichco.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.company.enrich",
-      "tier_class": "tier2_routed",
-      "category": "Business & Local",
       "title": "Enrich-Company-Anything",
-      "tagline": "Full firmographic dossier from homepage, JSON-LD, DNS/TLS, GitHub org, socials & pricing detection.",
-      "price_micros": 20000,
-      "price_usd": 0.02,
-      "treg_benchmark_micros": 70000,
-      "savings_vs_treg_pct": 71.4,
-      "cache_ttl_sec": 2592000,
-      "l2_wholesale_id": "treg:crustdata.company.enrich",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [
-        "include_dns",
-        "include_tls"
-      ],
-      "example_input": {
-        "domain": "fastmesh.dev"
-      }
+      "description": "Full firmographic dossier from homepage, JSON-LD, DNS/TLS, GitHub org, socials & pricing detection.",
+      "url": "https://enrichco.fastmesh.dev",
+      "price_usd": 0.02
     },
     {
-      "code": "S07",
+      "name": "fastmesh_web_extract",
       "job_id": "fastmesh.web.extract",
-      "subdomain": "webextract",
-      "public_url": "https://webextract.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.web.extract",
-      "tier_class": "tier2_routed",
-      "category": "Web & Data",
       "title": "Web-Extract-Anything",
-      "tagline": "Anti-fake-200 URL to clean Markdown, JSON-LD, links, emails & metadata extractor with 0-COGS Free-Tier direct engine.",
-      "price_micros": 10000,
-      "price_usd": 0.01,
-      "treg_benchmark_micros": 35000,
-      "savings_vs_treg_pct": 71.4,
-      "cache_ttl_sec": 86400,
-      "l2_wholesale_id": "treg:treg.web.extract",
-      "required_inputs": [
-        "url"
-      ],
-      "optional_inputs": [
-        "max_chars"
-      ],
-      "example_input": {
-        "url": "https://fastmesh.dev"
-      }
+      "description": "Anti-fake-200 URL to clean Markdown, JSON-LD, links, emails & metadata extractor with 0-COGS Free-Tier direct engine.",
+      "url": "https://webextract.fastmesh.dev",
+      "price_usd": 0.01
     },
     {
-      "code": "S08",
+      "name": "fastmesh_web_search",
       "job_id": "fastmesh.web.search",
-      "subdomain": "websearch",
-      "public_url": "https://websearch.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.web.search",
-      "tier_class": "tier2_routed",
-      "category": "Web & Data",
       "title": "Web-Search-Anything",
-      "tagline": "Real-time technical & commercial search aggregating HN Algolia, GitHub, Wikipedia & Wholesale search waterfall.",
-      "price_micros": 10000,
-      "price_usd": 0.01,
-      "treg_benchmark_micros": 35000,
-      "savings_vs_treg_pct": 71.4,
-      "cache_ttl_sec": 3600,
-      "l2_wholesale_id": "treg:treg.web.search",
-      "required_inputs": [
-        "query"
-      ],
-      "optional_inputs": [
-        "limit"
-      ],
-      "example_input": {
-        "query": "Model Context Protocol server",
-        "limit": 5
-      }
+      "description": "Real-time technical & commercial search aggregating HN Algolia, GitHub, Wikipedia & Wholesale search waterfall.",
+      "url": "https://websearch.fastmesh.dev",
+      "price_usd": 0.01
     },
     {
-      "code": "S09",
+      "name": "fastmesh_serp_maps",
       "job_id": "fastmesh.serp.maps",
-      "subdomain": "serpmaps",
-      "public_url": "https://serpmaps.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.serp.maps",
-      "tier_class": "tier2_routed",
-      "category": "SERP & Local",
       "title": "SERP-Maps-Anything",
-      "tagline": "Geo-coordinate POI & local competitor map search powered by OSM Nominatim Free-Tier + Google Maps Wholesale fallback.",
-      "price_micros": 15000,
-      "price_usd": 0.015,
-      "treg_benchmark_micros": 50000,
-      "savings_vs_treg_pct": 70.0,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "treg:treg.google.serp.maps",
-      "required_inputs": [
-        "query"
-      ],
-      "optional_inputs": [
-        "location",
-        "limit"
-      ],
-      "example_input": {
-        "query": "dental clinic",
-        "location": "San Francisco",
-        "limit": 5
-      }
+      "description": "Geo-coordinate POI & local competitor map search powered by OSM Nominatim Free-Tier + Google Maps Wholesale fallback.",
+      "url": "https://serpmaps.fastmesh.dev",
+      "price_usd": 0.015
     },
     {
-      "code": "S10",
+      "name": "fastmesh_serp_organic",
       "job_id": "fastmesh.serp.organic",
-      "subdomain": "serporganic",
-      "public_url": "https://serporganic.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.serp.organic",
-      "tier_class": "tier2_routed",
-      "category": "SERP & Local",
       "title": "SERP-Organic-Anything",
-      "tagline": "Organic search ranking, entity visibility & competitor URL tracker with Free-Tier open index + Wholesale SERP fallback.",
-      "price_micros": 15000,
-      "price_usd": 0.015,
-      "treg_benchmark_micros": 45000,
-      "savings_vs_treg_pct": 66.7,
-      "cache_ttl_sec": 86400,
-      "l2_wholesale_id": "treg:treg.google.serp.organic",
-      "required_inputs": [
-        "query"
-      ],
-      "optional_inputs": [
-        "domain",
-        "limit"
-      ],
-      "example_input": {
-        "query": "fastmesh mcp api",
-        "domain": "fastmesh.dev"
-      }
+      "description": "Organic search ranking, entity visibility & competitor URL tracker with Free-Tier open index + Wholesale SERP fallback.",
+      "url": "https://serporganic.fastmesh.dev",
+      "price_usd": 0.015
     },
     {
-      "code": "S11",
+      "name": "fastmesh_ads_spy",
       "job_id": "fastmesh.ads.spy",
-      "subdomain": "adspy",
-      "public_url": "https://adspy.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.ads.spy",
-      "tier_class": "tier2_routed",
-      "category": "Growth & Ads",
       "title": "Ad-Spy-Anything",
-      "tagline": "Competitor ad-pixel, retargeting stack (Meta/Google/TikTok/LinkedIn), UTM funnel & creative telemetry scanner.",
-      "price_micros": 25000,
-      "price_usd": 0.025,
-      "treg_benchmark_micros": 80000,
-      "savings_vs_treg_pct": 68.8,
-      "cache_ttl_sec": 86400,
-      "l2_wholesale_id": "treg:scrapecreators.meta.adlibrary.search",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [
-        "url"
-      ],
-      "example_input": {
-        "domain": "stripe.com"
-      }
+      "description": "Competitor ad-pixel, retargeting stack (Meta/Google/TikTok/LinkedIn), UTM funnel & creative telemetry scanner.",
+      "url": "https://adspy.fastmesh.dev",
+      "price_usd": 0.025
     },
     {
-      "code": "S12",
+      "name": "fastmesh_social_radar",
       "job_id": "fastmesh.social.radar",
-      "subdomain": "socialradar",
-      "public_url": "https://socialradar.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.social.radar",
-      "tier_class": "tier2_routed",
-      "category": "Social & Creators",
       "title": "Social-Radar-Anything",
-      "tagline": "Cross-platform handle, GitHub, HN, Reddit & rel=me social presence resolver in one unified call.",
-      "price_micros": 15000,
-      "price_usd": 0.015,
-      "treg_benchmark_micros": 50000,
-      "savings_vs_treg_pct": 70.0,
-      "cache_ttl_sec": 86400,
-      "l2_wholesale_id": "treg:scrapecreators.x.profile",
-      "required_inputs": [
-        "handle"
-      ],
-      "optional_inputs": [
-        "domain"
-      ],
-      "example_input": {
-        "handle": "fastmesh",
-        "domain": "fastmesh.dev"
-      }
+      "description": "Cross-platform handle, GitHub, HN, Reddit & rel=me social presence resolver in one unified call.",
+      "url": "https://socialradar.fastmesh.dev",
+      "price_usd": 0.015
     },
     {
-      "code": "S13",
+      "name": "fastmesh_techstack_xray",
       "job_id": "fastmesh.techstack.xray",
-      "subdomain": "techstack",
-      "public_url": "https://techstack.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.techstack.xray",
-      "tier_class": "tier2_routed",
-      "category": "Engineering & SaaS",
       "title": "TechStack-Xray-Anything",
-      "tagline": "Live HTTP header, script, CDN, payments, analytics, auth & observability detector across 35+ signatures.",
-      "price_micros": 12000,
-      "price_usd": 0.012,
-      "treg_benchmark_micros": 40000,
-      "savings_vs_treg_pct": 70.0,
-      "cache_ttl_sec": 1209600,
-      "l2_wholesale_id": "treg:builtwith.domain.lookup",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [
-        "url"
-      ],
-      "example_input": {
-        "domain": "fastmesh.dev"
-      }
+      "description": "Live HTTP header, script, CDN, payments, analytics, auth & observability detector across 35+ signatures.",
+      "url": "https://techstack.fastmesh.dev",
+      "price_usd": 0.012
     },
     {
-      "code": "S14",
+      "name": "fastmesh_funding_radar",
       "job_id": "fastmesh.funding.radar",
-      "subdomain": "fundingradar",
-      "public_url": "https://fundingradar.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.funding.radar",
-      "tier_class": "tier2_routed",
-      "category": "Finance & Signals",
       "title": "Funding-Radar-Anything",
-      "tagline": "SEC EDGAR Form D & public news/HN funding signal scanner with estimated stage and runway indicators.",
-      "price_micros": 25000,
-      "price_usd": 0.025,
-      "treg_benchmark_micros": 80000,
-      "savings_vs_treg_pct": 68.8,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "treg:crustdata.company.funding",
-      "required_inputs": [
-        "company"
-      ],
-      "optional_inputs": [
-        "domain"
-      ],
-      "example_input": {
-        "company": "Stripe",
-        "domain": "stripe.com"
-      }
+      "description": "SEC EDGAR Form D & public news/HN funding signal scanner with estimated stage and runway indicators.",
+      "url": "https://fundingradar.fastmesh.dev",
+      "price_usd": 0.025
     },
     {
-      "code": "S15",
+      "name": "fastmesh_reviews_mine",
       "job_id": "fastmesh.reviews.mine",
-      "subdomain": "reviewsmine",
-      "public_url": "https://reviewsmine.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.reviews.mine",
-      "tier_class": "tier2_routed",
-      "category": "Growth & Ads",
       "title": "Reviews-Mine-Anything",
-      "tagline": "Product sentiment, pain-point & churn-trigger miner across HN discussions, JSON-LD ratings & Wholesale Trustpilot.",
-      "price_micros": 20000,
-      "price_usd": 0.02,
-      "treg_benchmark_micros": 65000,
-      "savings_vs_treg_pct": 69.2,
-      "cache_ttl_sec": 86400,
-      "l2_wholesale_id": "treg:dataforseo.x.business-data-trustpilot-search-task-post",
-      "required_inputs": [
-        "brand"
-      ],
-      "optional_inputs": [
-        "domain",
-        "limit"
-      ],
-      "example_input": {
-        "brand": "Datadog",
-        "limit": 8
-      }
+      "description": "Product sentiment, pain-point & churn-trigger miner across HN discussions, JSON-LD ratings & Wholesale Trustpilot.",
+      "url": "https://reviewsmine.fastmesh.dev",
+      "price_usd": 0.02
     },
     {
-      "code": "S16",
+      "name": "fastmesh_jobs_signal",
       "job_id": "fastmesh.jobs.signal",
-      "subdomain": "jobssignal",
-      "public_url": "https://jobssignal.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.jobs.signal",
-      "tier_class": "tier2_routed",
-      "category": "Finance & Signals",
       "title": "Jobs-Signal-Anything",
-      "tagline": "Live Greenhouse/Lever/Ashby public job-board & hiring-velocity budget signal detector.",
-      "price_micros": 20000,
-      "price_usd": 0.02,
-      "treg_benchmark_micros": 65000,
-      "savings_vs_treg_pct": 69.2,
-      "cache_ttl_sec": 86400,
-      "l2_wholesale_id": "treg:crustdata.company.jobs",
-      "required_inputs": [
-        "company_slug"
-      ],
-      "optional_inputs": [
-        "domain",
-        "ats"
-      ],
-      "example_input": {
-        "company_slug": "stripe",
-        "ats": "greenhouse"
-      }
+      "description": "Live Greenhouse/Lever/Ashby public job-board & hiring-velocity budget signal detector.",
+      "url": "https://jobssignal.fastmesh.dev",
+      "price_usd": 0.02
     },
     {
-      "code": "S17",
+      "name": "fastmesh_seo_backlinks",
       "job_id": "fastmesh.seo.backlinks",
-      "subdomain": "seobacklinks",
-      "public_url": "https://seobacklinks.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.seo.backlinks",
-      "tier_class": "tier2_routed",
-      "category": "SERP & Local",
       "title": "SEO-Backlinks-Anything",
-      "tagline": "Live technical SEO, sitemap.xml, robots.txt, canonical, external link profile & authority readiness audit.",
-      "price_micros": 20000,
-      "price_usd": 0.02,
-      "treg_benchmark_micros": 70000,
-      "savings_vs_treg_pct": 71.4,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "treg:dataforseo.backlinks.summary",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [],
-      "example_input": {
-        "domain": "fastmesh.dev"
-      }
+      "description": "Live technical SEO, sitemap.xml, robots.txt, canonical, external link profile & authority readiness audit.",
+      "url": "https://seobacklinks.fastmesh.dev",
+      "price_usd": 0.02
     },
     {
-      "code": "S18",
+      "name": "fastmesh_ai_visibility",
       "job_id": "fastmesh.ai.visibility",
-      "subdomain": "aivisibility",
-      "public_url": "https://aivisibility.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.ai.visibility",
-      "tier_class": "tier2_routed",
-      "category": "SERP & Local",
       "title": "AI-Visibility-Anything",
-      "tagline": "GEO / LLM-citation readiness grader inspecting llms.txt, /.well-known/mcp.json, JSON-LD & entity clarity.",
-      "price_micros": 18000,
-      "price_usd": 0.018,
-      "treg_benchmark_micros": 60000,
-      "savings_vs_treg_pct": 70.0,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "treg:treg.web.extract",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [],
-      "example_input": {
-        "domain": "fastmesh.dev"
-      }
+      "description": "GEO / LLM-citation readiness grader inspecting llms.txt, /.well-known/mcp.json, JSON-LD & entity clarity.",
+      "url": "https://aivisibility.fastmesh.dev",
+      "price_usd": 0.018
     },
     {
-      "code": "S19",
+      "name": "fastmesh_creator_hooks",
       "job_id": "fastmesh.creator.hooks",
-      "subdomain": "creatorhooks",
-      "public_url": "https://creatorhooks.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.creator.hooks",
-      "tier_class": "tier2_routed",
-      "category": "Social & Creators",
       "title": "Creator-Hooks-Anything",
-      "tagline": "Viral opening-hook, title-formula & high-engagement angle miner across live community discussions & Wholesale social.",
-      "price_micros": 20000,
-      "price_usd": 0.02,
-      "treg_benchmark_micros": 75000,
-      "savings_vs_treg_pct": 73.3,
-      "cache_ttl_sec": 86400,
-      "l2_wholesale_id": "treg:scrapecreators.tiktok.search",
-      "required_inputs": [
-        "niche"
-      ],
-      "optional_inputs": [
-        "limit"
-      ],
-      "example_input": {
-        "niche": "AI developer tools",
-        "limit": 6
-      }
+      "description": "Viral opening-hook, title-formula & high-engagement angle miner across live community discussions & Wholesale social.",
+      "url": "https://creatorhooks.fastmesh.dev",
+      "price_usd": 0.02
     },
     {
-      "code": "S20",
+      "name": "fastmesh_domain_intel",
       "job_id": "fastmesh.domain.intel",
-      "subdomain": "domainintel",
-      "public_url": "https://domainintel.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.domain.intel",
-      "tier_class": "tier2_routed",
-      "category": "Engineering & SaaS",
       "title": "Domain-Intel-Anything",
-      "tagline": "Deep live DNS (A/MX/TXT/SPF/DMARC), TLS certificate SANs, security headers & RDAP risk dossier.",
-      "price_micros": 15000,
-      "price_usd": 0.015,
-      "treg_benchmark_micros": 50000,
-      "savings_vs_treg_pct": 70.0,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "treg:whois.domain.lookup",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [],
-      "example_input": {
-        "domain": "fastmesh.dev"
-      }
+      "description": "Deep live DNS (A/MX/TXT/SPF/DMARC), TLS certificate SANs, security headers & RDAP risk dossier.",
+      "url": "https://domainintel.fastmesh.dev",
+      "price_usd": 0.015
     },
     {
-      "code": "S21",
+      "name": "fastmesh_action_lead_signals",
       "job_id": "fastmesh.action.lead_signals",
-      "subdomain": "leadsignals",
-      "public_url": "https://leadsignals.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.lead_signals",
-      "tier_class": "tier3_action",
-      "category": "Sales & GTM",
       "title": "Lead-Signals-Anything",
-      "tagline": "Treg lead-signals killer: fuses techstack + jobs + funding + email signals into hot buying-intent accounts.",
-      "price_micros": 65000,
-      "price_usd": 0.065,
-      "treg_benchmark_micros": 220000,
-      "savings_vs_treg_pct": 70.5,
-      "cache_ttl_sec": 86400,
-      "l2_wholesale_id": "treg:treg.people.search",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [
-        "company_slug",
-        "target_role"
-      ],
-      "example_input": {
-        "domain": "fastmesh.dev",
-        "target_role": "CTO"
-      }
+      "description": "Treg lead-signals killer: fuses techstack + jobs + funding + email signals into hot buying-intent accounts.",
+      "url": "https://leadsignals.fastmesh.dev",
+      "price_usd": 0.065
     },
     {
-      "code": "S22",
+      "name": "fastmesh_action_make_ugc",
       "job_id": "fastmesh.action.make_ugc",
-      "subdomain": "makeugc",
-      "public_url": "https://makeugc.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.make_ugc",
-      "tier_class": "tier3_action",
-      "category": "Social & Creators",
       "title": "Make-UGC-Anything",
-      "tagline": "Treg make-ugc killer: extracts product value props + viral hooks into 5-10 ready-to-shoot UGC scripts & SRTs.",
-      "price_micros": 75000,
-      "price_usd": 0.075,
-      "treg_benchmark_micros": 250000,
-      "savings_vs_treg_pct": 70.0,
-      "cache_ttl_sec": 86400,
-      "l2_wholesale_id": "treg:scrapecreators.tiktok.search",
-      "required_inputs": [
-        "url"
-      ],
-      "optional_inputs": [
-        "niche",
-        "clip_count"
-      ],
-      "example_input": {
-        "url": "https://fastmesh.dev",
-        "niche": "AI API tools",
-        "clip_count": 5
-      }
+      "description": "Treg make-ugc killer: extracts product value props + viral hooks into 5-10 ready-to-shoot UGC scripts & SRTs.",
+      "url": "https://makeugc.fastmesh.dev",
+      "price_usd": 0.075
     },
     {
-      "code": "S23",
+      "name": "fastmesh_action_business_teardown",
       "job_id": "fastmesh.action.business_teardown",
-      "subdomain": "teardown",
-      "public_url": "https://teardown.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.business_teardown",
-      "tier_class": "tier3_action",
-      "category": "Business Intelligence",
       "title": "Business-Teardown-Anything",
-      "tagline": "10x Business API: single-domain boardroom teardown chaining enrich + techstack + SEO + GEO + ads + security.",
-      "price_micros": 85000,
-      "price_usd": 0.085,
-      "treg_benchmark_micros": 300000,
-      "savings_vs_treg_pct": 71.7,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "treg:crustdata.company.enrich",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [],
-      "example_input": {
-        "domain": "fastmesh.dev"
-      }
+      "description": "10x Business API: single-domain boardroom teardown chaining enrich + techstack + SEO + GEO + ads + security.",
+      "url": "https://teardown.fastmesh.dev",
+      "price_usd": 0.085
     },
     {
-      "code": "S24",
+      "name": "fastmesh_action_local_lead_pack",
       "job_id": "fastmesh.action.local_lead_pack",
-      "subdomain": "localleads",
-      "public_url": "https://localleads.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.local_lead_pack",
-      "tier_class": "tier3_action",
-      "category": "Sales & GTM",
       "title": "Local-Lead-Pack-Anything",
-      "tagline": "Finds local SMBs via OSM/Maps, audits web/SSL/SEO gaps, and ranks highest-urgency agency pitch targets.",
-      "price_micros": 60000,
-      "price_usd": 0.06,
-      "treg_benchmark_micros": 200000,
-      "savings_vs_treg_pct": 70.0,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "treg:treg.google.serp.maps",
-      "required_inputs": [
-        "query",
-        "location"
-      ],
-      "optional_inputs": [
-        "limit"
-      ],
-      "example_input": {
-        "query": "plumber",
-        "location": "Seattle",
-        "limit": 5
-      }
+      "description": "Finds local SMBs via OSM/Maps, audits web/SSL/SEO gaps, and ranks highest-urgency agency pitch targets.",
+      "url": "https://localleads.fastmesh.dev",
+      "price_usd": 0.06
     },
     {
-      "code": "S25",
+      "name": "fastmesh_action_saas_bill_assassin",
       "job_id": "fastmesh.action.saas_bill_assassin",
-      "subdomain": "billkiller",
-      "public_url": "https://billkiller.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.saas_bill_assassin",
-      "tier_class": "tier3_action",
-      "category": "FinOps & Cost",
       "title": "SaaS-Bill-Assassin",
-      "tagline": "Scans any domain's live SaaS stack and outputs estimated monthly bloat + open-source/FastMesh savings plan.",
-      "price_micros": 65000,
-      "price_usd": 0.065,
-      "treg_benchmark_micros": 220000,
-      "savings_vs_treg_pct": 70.5,
-      "cache_ttl_sec": 1209600,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [
-        "team_size"
-      ],
-      "example_input": {
-        "domain": "stripe.com",
-        "team_size": 50
-      }
+      "description": "Scans any domain's live SaaS stack and outputs estimated monthly bloat + open-source/FastMesh savings plan.",
+      "url": "https://billkiller.fastmesh.dev",
+      "price_usd": 0.065
     },
     {
-      "code": "S26",
+      "name": "fastmesh_action_competitor_battlecard",
       "job_id": "fastmesh.action.competitor_battlecard",
-      "subdomain": "battlecard",
-      "public_url": "https://battlecard.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.competitor_battlecard",
-      "tier_class": "tier3_action",
-      "category": "Business Intelligence",
       "title": "Competitor-Battlecard-Anything",
-      "tagline": "Live side-by-side comparison of 2+ domains across tech stack, GEO readiness, pricing cues & buyer weaknesses.",
-      "price_micros": 75000,
-      "price_usd": 0.075,
-      "treg_benchmark_micros": 250000,
-      "savings_vs_treg_pct": 70.0,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "our_domain",
-        "competitor_domain"
-      ],
-      "optional_inputs": [],
-      "example_input": {
-        "our_domain": "fastmesh.dev",
-        "competitor_domain": "treg.to"
-      }
+      "description": "Live side-by-side comparison of 2+ domains across tech stack, GEO readiness, pricing cues & buyer weaknesses.",
+      "url": "https://battlecard.fastmesh.dev",
+      "price_usd": 0.075
     },
     {
-      "code": "S27",
+      "name": "fastmesh_action_cold_proof_email",
       "job_id": "fastmesh.action.cold_proof_email",
-      "subdomain": "coldproof",
-      "public_url": "https://coldproof.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.cold_proof_email",
-      "tier_class": "tier3_action",
-      "category": "Sales & GTM",
       "title": "Cold-Proof-Email-Anything",
-      "tagline": "Finds real live technical/SEO/security flaws on a prospect's site and drafts evidence-backed outreach copy.",
-      "price_micros": 55000,
-      "price_usd": 0.055,
-      "treg_benchmark_micros": 180000,
-      "savings_vs_treg_pct": 69.4,
-      "cache_ttl_sec": 86400,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [
-        "offer",
-        "recipient_name"
-      ],
-      "example_input": {
-        "domain": "example.com",
-        "offer": "Automated AI Visibility & Security Fix"
-      }
+      "description": "Finds real live technical/SEO/security flaws on a prospect's site and drafts evidence-backed outreach copy.",
+      "url": "https://coldproof.fastmesh.dev",
+      "price_usd": 0.055
     },
     {
-      "code": "S28",
+      "name": "fastmesh_action_geo_domination",
       "job_id": "fastmesh.action.geo_domination",
-      "subdomain": "geoblitz",
-      "public_url": "https://geoblitz.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.geo_domination",
-      "tier_class": "tier3_action",
-      "category": "SERP & Local",
       "title": "GEO-Domination-Anything",
-      "tagline": "Audits AI citation gaps on any domain and emits ready-to-deploy llms.txt, JSON-LD & comparison-page HTML.",
-      "price_micros": 70000,
-      "price_usd": 0.07,
-      "treg_benchmark_micros": 240000,
-      "savings_vs_treg_pct": 70.8,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [
-        "category"
-      ],
-      "example_input": {
-        "domain": "fastmesh.dev",
-        "category": "AI Agent API Gateway"
-      }
+      "description": "Audits AI citation gaps on any domain and emits ready-to-deploy llms.txt, JSON-LD & comparison-page HTML.",
+      "url": "https://geoblitz.fastmesh.dev",
+      "price_usd": 0.07
     },
     {
-      "code": "S29",
+      "name": "fastmesh_action_api_swallow_blueprint",
       "job_id": "fastmesh.action.api_swallow_blueprint",
-      "subdomain": "swallowspec",
-      "public_url": "https://swallowspec.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.api_swallow_blueprint",
-      "tier_class": "tier3_action",
-      "category": "Developer Tools",
       "title": "API-Swallow-Blueprint",
-      "tagline": "Inspects any SaaS docs URL (llms.txt/sitemap/openapi) and compiles OpenAPI 3.1 + MCP tool + Bazaar card spec.",
-      "price_micros": 60000,
-      "price_usd": 0.06,
-      "treg_benchmark_micros": 200000,
-      "savings_vs_treg_pct": 70.0,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "docs_url"
-      ],
-      "optional_inputs": [],
-      "example_input": {
-        "docs_url": "https://fastmesh.dev/llms.txt"
-      }
+      "description": "Inspects any SaaS docs URL (llms.txt/sitemap/openapi) and compiles OpenAPI 3.1 + MCP tool + Bazaar card spec.",
+      "url": "https://swallowspec.fastmesh.dev",
+      "price_usd": 0.06
     },
     {
-      "code": "S30",
+      "name": "fastmesh_action_vendor_risk_kyb",
       "job_id": "fastmesh.action.vendor_risk_kyb",
-      "subdomain": "vendorrisk",
-      "public_url": "https://vendorrisk.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.vendor_risk_kyb",
-      "tier_class": "tier3_action",
-      "category": "Compliance & Risk",
       "title": "Vendor-Risk-KYB-Anything",
-      "tagline": "Cryptographically signed B2B counterparty trust & fraud scorecard combining DNS/TLS/SPF/DMARC/domain age.",
-      "price_micros": 80000,
-      "price_usd": 0.08,
-      "treg_benchmark_micros": 280000,
-      "savings_vs_treg_pct": 71.4,
-      "cache_ttl_sec": 1209600,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [
-        "company_name"
-      ],
-      "example_input": {
-        "domain": "fastmesh.dev",
-        "company_name": "FastMesh"
-      }
+      "description": "Cryptographically signed B2B counterparty trust & fraud scorecard combining DNS/TLS/SPF/DMARC/domain age.",
+      "url": "https://vendorrisk.fastmesh.dev",
+      "price_usd": 0.08
     },
     {
-      "code": "S31",
+      "name": "fastmesh_action_churn_poacher",
       "job_id": "fastmesh.action.churn_poacher",
-      "subdomain": "churnpoach",
-      "public_url": "https://churnpoach.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.churn_poacher",
-      "tier_class": "tier3_action",
-      "category": "Sales & GTM",
       "title": "Churn-Poacher-Anything",
-      "tagline": "Surfaces public competitor user frustration threads and synthesizes targeted migration & switch-offer hooks.",
-      "price_micros": 65000,
-      "price_usd": 0.065,
-      "treg_benchmark_micros": 220000,
-      "savings_vs_treg_pct": 70.5,
-      "cache_ttl_sec": 86400,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "competitor"
-      ],
-      "optional_inputs": [
-        "our_product",
-        "limit"
-      ],
-      "example_input": {
-        "competitor": "Datadog",
-        "our_product": "FastMesh FinOps",
-        "limit": 6
-      }
+      "description": "Surfaces public competitor user frustration threads and synthesizes targeted migration & switch-offer hooks.",
+      "url": "https://churnpoach.fastmesh.dev",
+      "price_usd": 0.065
     },
     {
-      "code": "S32",
+      "name": "fastmesh_action_pricing_intel",
       "job_id": "fastmesh.action.pricing_intel",
-      "subdomain": "pricingintel",
-      "public_url": "https://pricingintel.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.pricing_intel",
-      "tier_class": "tier3_action",
-      "category": "Business Intelligence",
       "title": "Pricing-Intel-Anything",
-      "tagline": "Extracts live pricing tiers, usage meters & overage anchors from any SaaS pricing URL + undercut band math.",
-      "price_micros": 55000,
-      "price_usd": 0.055,
-      "treg_benchmark_micros": 180000,
-      "savings_vs_treg_pct": 69.4,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "url"
-      ],
-      "optional_inputs": [
-        "target_margin_pct"
-      ],
-      "example_input": {
-        "url": "https://pay.fastmesh.dev",
-        "target_margin_pct": 70
-      }
+      "description": "Extracts live pricing tiers, usage meters & overage anchors from any SaaS pricing URL + undercut band math.",
+      "url": "https://pricingintel.fastmesh.dev",
+      "price_usd": 0.055
     },
     {
-      "code": "S33",
+      "name": "fastmesh_action_investor_dd",
       "job_id": "fastmesh.action.investor_dd",
-      "subdomain": "investordd",
-      "public_url": "https://investordd.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.investor_dd",
-      "tier_class": "tier3_action",
-      "category": "Finance & Signals",
       "title": "Investor-DD-Anything",
-      "tagline": "Rapid VC/angel diligence dossier fusing tech stack, GitHub velocity, hiring signals, SEO moat & red flags.",
-      "price_micros": 95000,
-      "price_usd": 0.095,
-      "treg_benchmark_micros": 350000,
-      "savings_vs_treg_pct": 72.9,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [
-        "company_name",
-        "github_org"
-      ],
-      "example_input": {
-        "domain": "fastmesh.dev",
-        "company_name": "FastMesh"
-      }
+      "description": "Rapid VC/angel diligence dossier fusing tech stack, GitHub velocity, hiring signals, SEO moat & red flags.",
+      "url": "https://investordd.fastmesh.dev",
+      "price_usd": 0.095
     },
     {
-      "code": "S34",
+      "name": "fastmesh_action_bounty_sniper",
       "job_id": "fastmesh.action.bounty_sniper",
-      "subdomain": "bountysniper",
-      "public_url": "https://bountysniper.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.bounty_sniper",
-      "tier_class": "tier3_action",
-      "category": "Developer Tools",
       "title": "Bounty-Sniper-Anything",
-      "tagline": "Scans live GitHub public bounty issues, computes EV = payout * win_prob / hours, and outputs patch plan.",
-      "price_micros": 50000,
-      "price_usd": 0.05,
-      "treg_benchmark_micros": 160000,
-      "savings_vs_treg_pct": 68.8,
-      "cache_ttl_sec": 3600,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "query"
-      ],
-      "optional_inputs": [
-        "language",
-        "limit"
-      ],
-      "example_input": {
-        "query": "bounty label:bounty state:open",
-        "language": "python",
-        "limit": 5
-      }
+      "description": "Scans live GitHub public bounty issues, computes EV = payout * win_prob / hours, and outputs patch plan.",
+      "url": "https://bountysniper.fastmesh.dev",
+      "price_usd": 0.05
     },
     {
-      "code": "S35",
+      "name": "fastmesh_action_supply_chain_xray",
       "job_id": "fastmesh.action.supply_chain_xray",
-      "subdomain": "supplyxray",
-      "public_url": "https://supplyxray.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.supply_chain_xray",
-      "tier_class": "tier3_action",
-      "category": "Trade & Logistics",
       "title": "Supply-Chain-Xray-Anything",
-      "tagline": "Evaluates BOM HS codes, origin-destination tariff corridors, single-source risk & dual-sourcing landed cost.",
-      "price_micros": 85000,
-      "price_usd": 0.085,
-      "treg_benchmark_micros": 280000,
-      "savings_vs_treg_pct": 69.6,
-      "cache_ttl_sec": 1209600,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "origin_country",
-        "destination_country",
-        "bom_items"
-      ],
-      "optional_inputs": [],
-      "example_input": {
-        "origin_country": "CN",
-        "destination_country": "US",
-        "bom_items": [
-          {
-            "part": "MCU-32",
-            "hs_code": "8542",
-            "qty": 1000,
-            "unit_usd": 3.2
-          }
-        ]
-      }
+      "description": "Evaluates BOM HS codes, origin-destination tariff corridors, single-source risk & dual-sourcing landed cost.",
+      "url": "https://supplyxray.fastmesh.dev",
+      "price_usd": 0.085
     },
     {
-      "code": "S36",
+      "name": "fastmesh_action_security_posture",
       "job_id": "fastmesh.action.security_posture",
-      "subdomain": "secposture",
-      "public_url": "https://secposture.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.security_posture",
-      "tier_class": "tier3_action",
-      "category": "Compliance & Risk",
       "title": "Security-Posture-Anything",
-      "tagline": "External attack-surface grader checking TLS version, HSTS/CSP/XFO/Permissions-Policy & SPF/DMARC configs.",
-      "price_micros": 60000,
-      "price_usd": 0.06,
-      "treg_benchmark_micros": 200000,
-      "savings_vs_treg_pct": 70.0,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [],
-      "example_input": {
-        "domain": "fastmesh.dev"
-      }
+      "description": "External attack-surface grader checking TLS version, HSTS/CSP/XFO/Permissions-Policy & SPF/DMARC configs.",
+      "url": "https://secposture.fastmesh.dev",
+      "price_usd": 0.06
     },
     {
-      "code": "S37",
+      "name": "fastmesh_action_mcp_monetizer",
       "job_id": "fastmesh.action.mcp_monetizer",
-      "subdomain": "mcpmonetize",
-      "public_url": "https://mcpmonetize.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.mcp_monetizer",
-      "tier_class": "tier3_action",
-      "category": "Developer Tools",
       "title": "MCP-Monetizer-Anything",
-      "tagline": "Turns any public API URL into MCP tool definitions, Creem prepaid tiers, Bazaar card JSON & unit-economics.",
-      "price_micros": 65000,
-      "price_usd": 0.065,
-      "treg_benchmark_micros": 220000,
-      "savings_vs_treg_pct": 70.5,
-      "cache_ttl_sec": 1209600,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "api_url"
-      ],
-      "optional_inputs": [
-        "name",
-        "base_price_micros"
-      ],
-      "example_input": {
-        "api_url": "https://fastmesh.dev/.well-known/mcp.json",
-        "name": "FastMesh Demo"
-      }
+      "description": "Turns any public API URL into MCP tool definitions, Creem prepaid tiers, Bazaar card JSON & unit-economics.",
+      "url": "https://mcpmonetize.fastmesh.dev",
+      "price_usd": 0.065
     },
     {
-      "code": "S38",
+      "name": "fastmesh_action_talent_xray",
       "job_id": "fastmesh.action.talent_xray",
-      "subdomain": "talentxray",
-      "public_url": "https://talentxray.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.talent_xray",
-      "tier_class": "tier3_action",
-      "category": "People & Contacts",
       "title": "Talent-Xray-Anything",
-      "tagline": "Deterministic GitHub engineering velocity, language breadth, star leverage & shipping-consistency grader.",
-      "price_micros": 55000,
-      "price_usd": 0.055,
-      "treg_benchmark_micros": 180000,
-      "savings_vs_treg_pct": 69.4,
-      "cache_ttl_sec": 604800,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "github_username"
-      ],
-      "optional_inputs": [],
-      "example_input": {
-        "github_username": "torvalds"
-      }
+      "description": "Deterministic GitHub engineering velocity, language breadth, star leverage & shipping-consistency grader.",
+      "url": "https://talentxray.fastmesh.dev",
+      "price_usd": 0.055
     },
     {
-      "code": "S39",
+      "name": "fastmesh_action_acquisition_scout",
       "job_id": "fastmesh.action.acquisition_scout",
-      "subdomain": "acquirescout",
-      "public_url": "https://acquirescout.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.acquisition_scout",
-      "tier_class": "tier3_action",
-      "category": "Finance & Signals",
       "title": "Acquisition-Scout-Anything",
-      "tagline": "Evaluates micro-SaaS target domain's SEO/tech/monetization upside, valuation multiple band & LOI thesis.",
-      "price_micros": 90000,
-      "price_usd": 0.09,
-      "treg_benchmark_micros": 320000,
-      "savings_vs_treg_pct": 71.9,
-      "cache_ttl_sec": 1209600,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "domain"
-      ],
-      "optional_inputs": [
-        "estimated_mrr_usd"
-      ],
-      "example_input": {
-        "domain": "fastmesh.dev",
-        "estimated_mrr_usd": 5000
-      }
+      "description": "Evaluates micro-SaaS target domain's SEO/tech/monetization upside, valuation multiple band & LOI thesis.",
+      "url": "https://acquirescout.fastmesh.dev",
+      "price_usd": 0.09
     },
     {
-      "code": "S40",
+      "name": "fastmesh_action_revenue_autopilot",
       "job_id": "fastmesh.action.revenue_autopilot",
-      "subdomain": "revpilot",
-      "public_url": "https://revpilot.fastmesh.dev",
-      "unified_endpoint": "https://super.fastmesh.dev/v2/fastmesh.action.revenue_autopilot",
-      "tier_class": "tier3_action",
-      "category": "Business Intelligence",
       "title": "Revenue-Autopilot-Anything",
-      "tagline": "Empire meta-optimizer auditing live FastMesh routes, Creem SKUs & Bazaar cards to emit ranked MRR actions.",
-      "price_micros": 75000,
-      "price_usd": 0.075,
-      "treg_benchmark_micros": 250000,
-      "savings_vs_treg_pct": 70.0,
-      "cache_ttl_sec": 3600,
-      "l2_wholesale_id": "",
-      "required_inputs": [
-        "target_mrr_usd"
-      ],
-      "optional_inputs": [
-        "live_routes",
-        "live_skus"
-      ],
-      "example_input": {
-        "target_mrr_usd": 10000,
-        "live_routes": 115,
-        "live_skus": 230
-      }
+      "description": "Empire meta-optimizer auditing live FastMesh routes, Creem SKUs & Bazaar cards to emit ranked MRR actions.",
+      "url": "https://revpilot.fastmesh.dev",
+      "price_usd": 0.075
+    },
+    {
+      "name": "fastmesh_audit_smart_contract",
+      "job_id": "fastmesh.audit.smart_contract",
+      "title": "Audit-Smart-Contract-Anything",
+      "description": "Deterministic Solidity static vulnerability auditor detecting reentrancy, tx.origin, unchecked calls, weak RNG, and gas traps.",
+      "url": "https://auditcontract.fastmesh.dev",
+      "price_usd": 0.085
+    },
+    {
+      "name": "fastmesh_price_cloud_gpu",
+      "job_id": "fastmesh.price.cloud_gpu",
+      "title": "Price-Cloud-GPU-Anything",
+      "description": "Cross-cloud GPU cluster cost comparator across AWS, GCP, Azure, CoreWeave, RunPod, Lambda, and Vast for H100/H200/A100/4090.",
+      "url": "https://pricegpu.fastmesh.dev",
+      "price_usd": 0.02
+    },
+    {
+      "name": "fastmesh_decode_sec_10k",
+      "job_id": "fastmesh.decode.sec_10k",
+      "title": "Decode-SEC-10K-Anything",
+      "description": "SEC EDGAR XBRL financials and 10-K risk-factor decoder computing margins, liquidity ratios, and segment/risk signals.",
+      "url": "https://sec10k.fastmesh.dev",
+      "price_usd": 0.065
+    },
+    {
+      "name": "fastmesh_verify_sanctions",
+      "job_id": "fastmesh.verify.sanctions",
+      "title": "Verify-Sanctions-Anything",
+      "description": "Deterministic fuzzy-name, legal-suffix, and jurisdiction sanctions pre-screener against embargoed corridors and watch patterns.",
+      "url": "https://sanctions.fastmesh.dev",
+      "price_usd": 0.035
+    },
+    {
+      "name": "fastmesh_estimate_tariff",
+      "job_id": "fastmesh.estimate.tariff",
+      "title": "Estimate-Tariff-Anything",
+      "description": "HS-code customs duty, Section-301 surcharge, MPF/HMF, VAT, and alternative-origin landed-cost calculator.",
+      "url": "https://tariffcalc.fastmesh.dev",
+      "price_usd": 0.03
+    },
+    {
+      "name": "fastmesh_grade_privacy_policy",
+      "job_id": "fastmesh.grade.privacy_policy",
+      "title": "Grade-Privacy-Policy-Anything",
+      "description": "Live privacy policy crawler and GDPR/CCPA/AI-training clause grader identifying missing disclosures and broker risks.",
+      "url": "https://privacygrade.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_scan_sbom",
+      "job_id": "fastmesh.scan.sbom",
+      "title": "Scan-SBOM-Anything",
+      "description": "CycloneDX/SPDX/package dependency scanner using live OSV.dev advisories plus deterministic CVE and copyleft checks.",
+      "url": "https://scansbom.fastmesh.dev",
+      "price_usd": 0.045
+    },
+    {
+      "name": "fastmesh_check_patent_fto",
+      "job_id": "fastmesh.check.patent_fto",
+      "title": "Check-Patent-FTO-Anything",
+      "description": "Freedom-to-Operate pre-screen mapping technical claims to CPC codes, live literature hits, and design-around vectors.",
+      "url": "https://patentfto.fastmesh.dev",
+      "price_usd": 0.075
+    },
+    {
+      "name": "fastmesh_benchmark_llm",
+      "job_id": "fastmesh.benchmark.llm",
+      "title": "Benchmark-LLM-Anything",
+      "description": "Token-economics, latency, context window, and Pareto cost-efficiency benchmarker across frontier and open-weight models.",
+      "url": "https://benchllm.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_route_inference",
+      "job_id": "fastmesh.route.inference",
+      "title": "Route-Inference-Anything",
+      "description": "Task-aware model router selecting cheapest primary model plus escalation fallback within latency, JSON, and cost caps.",
+      "url": "https://routeinfer.fastmesh.dev",
+      "price_usd": 0.035
+    },
+    {
+      "name": "fastmesh_parse_invoice",
+      "job_id": "fastmesh.parse.invoice",
+      "title": "Parse-Invoice-Anything",
+      "description": "Deterministic invoice extractor and math reconciliation auditor flagging subtotal, tax, and overcharge discrepancies.",
+      "url": "https://parseinv.fastmesh.dev",
+      "price_usd": 0.02
+    },
+    {
+      "name": "fastmesh_detect_sub_leak",
+      "job_id": "fastmesh.detect.sub_leak",
+      "title": "Detect-Sub-Leak-Anything",
+      "description": "Card/ledger SaaS subscription leak hunter catching silent price creep, duplicate categories, and unused seat bloat.",
+      "url": "https://subleak.fastmesh.dev",
+      "price_usd": 0.04
+    },
+    {
+      "name": "fastmesh_score_domain_drop",
+      "job_id": "fastmesh.score.domain_drop",
+      "title": "Score-Domain-Drop-Anything",
+      "description": "Domain valuation and drop-catch scorer combining lexical/TLD brandability, live RDAP status, and Wayback archive signals.",
+      "url": "https://domaindrop.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_map_attack_surface",
+      "job_id": "fastmesh.map.attack_surface",
+      "title": "Map-Attack-Surface-Anything",
+      "description": "External attack-surface mapper fusing DNS/SPF/DMARC, TLS SAN sprawl, crt.sh Certificate Transparency hosts, and HTTP headers.",
+      "url": "https://attacksurf.fastmesh.dev",
+      "price_usd": 0.065
+    },
+    {
+      "name": "fastmesh_validate_webhook",
+      "job_id": "fastmesh.validate.webhook",
+      "title": "Validate-Webhook-Anything",
+      "description": "Cryptographic HMAC-SHA256 webhook signature verifier/signer for Stripe, GitHub, Slack, and Creem with replay-window audit.",
+      "url": "https://checkhook.fastmesh.dev",
+      "price_usd": 0.015
+    },
+    {
+      "name": "fastmesh_extract_openapi",
+      "job_id": "fastmesh.extract.openapi",
+      "title": "Extract-OpenAPI-Anything",
+      "description": "Probes standard OpenAPI/Swagger/MCP discovery endpoints and HTML docs to emit normalized endpoint specs and MCP schemas.",
+      "url": "https://getopenapi.fastmesh.dev",
+      "price_usd": 0.03
+    },
+    {
+      "name": "fastmesh_diff_tos",
+      "job_id": "fastmesh.diff.tos",
+      "title": "Diff-ToS-Anything",
+      "description": "Terms-of-Service semantic redline differ detecting silent AI training grants, arbitration clauses, and liability cap cuts.",
+      "url": "https://difftos.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_audit_kubernetes",
+      "job_id": "fastmesh.audit.kubernetes",
+      "title": "Audit-Kubernetes-Anything",
+      "description": "CIS/NSA-CISA Kubernetes YAML/JSON hardening auditor catching privileged pods, root UIDs, latest tags, and missing probes.",
+      "url": "https://auditk8s.fastmesh.dev",
+      "price_usd": 0.05
+    },
+    {
+      "name": "fastmesh_optimize_sql",
+      "job_id": "fastmesh.optimize.sql",
+      "title": "Optimize-SQL-Anything",
+      "description": "Static SQL analyzer detecting non-SARGable predicates, leading-wildcard LIKE, SELECT *, and generating CREATE INDEX DDL.",
+      "url": "https://optsql.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_check_email_auth",
+      "job_id": "fastmesh.check.email_auth",
+      "title": "Check-Email-Auth-Anything",
+      "description": "RFC-7208 SPF lookup counter, DMARC enforcement parser, DKIM selector prober, and MTA-STS/BIMI deliverability grader.",
+      "url": "https://emailauth.fastmesh.dev",
+      "price_usd": 0.018
+    },
+    {
+      "name": "fastmesh_predict_churn",
+      "job_id": "fastmesh.predict.churn",
+      "title": "Predict-Churn-Anything",
+      "description": "B2B SaaS cohort churn risk scorer ranking ARR at risk from usage decay, seat shelfware, support friction, and failed billing.",
+      "url": "https://predchurn.fastmesh.dev",
+      "price_usd": 0.045
+    },
+    {
+      "name": "fastmesh_score_grant",
+      "job_id": "fastmesh.score.grant",
+      "title": "Score-Grant-Anything",
+      "description": "Non-dilutive R&D grant readiness grader scoring merit, commercialization, budget ceiling compliance, and NSF precedent awards.",
+      "url": "https://scoregrant.fastmesh.dev",
+      "price_usd": 0.055
+    },
+    {
+      "name": "fastmesh_audit_accessibility",
+      "job_id": "fastmesh.audit.accessibility",
+      "title": "Audit-Accessibility-Anything",
+      "description": "WCAG 2.2 AA DOM accessibility auditor detecting missing alt text, unlabeled inputs, empty links/buttons, and heading skips.",
+      "url": "https://audita11y.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_grade_cwv",
+      "job_id": "fastmesh.grade.cwv",
+      "title": "Grade-CWV-Anything",
+      "description": "Core Web Vitals (TTFB, LCP, CLS, INP) analyzer detecting render-blocking scripts, unsized images, and missing compression.",
+      "url": "https://gradecwv.fastmesh.dev",
+      "price_usd": 0.022
+    },
+    {
+      "name": "fastmesh_track_outage",
+      "job_id": "fastmesh.track.outage",
+      "title": "Track-Outage-Anything",
+      "description": "Live zero-auth Statuspage JSON monitor aggregating active incidents across GitHub, Cloudflare, OpenAI, Stripe, and cloud APIs.",
+      "url": "https://outages.fastmesh.dev",
+      "price_usd": 0.015
+    },
+    {
+      "name": "fastmesh_verify_license",
+      "job_id": "fastmesh.verify.license",
+      "title": "Verify-License-Anything",
+      "description": "SPDX open-source dependency license compatibility checker flagging AGPL network copyleft, GPL contamination, and BSL limits.",
+      "url": "https://checklic.fastmesh.dev",
+      "price_usd": 0.018
+    },
+    {
+      "name": "fastmesh_calc_unit_econ",
+      "job_id": "fastmesh.calc.unit_econ",
+      "title": "Calc-Unit-Econ-Anything",
+      "description": "SaaS CFO unit-economics engine computing LTV, LTV:CAC, CAC payback months, net dollar retention, and break-even cohort curve.",
+      "url": "https://unitecon.fastmesh.dev",
+      "price_usd": 0.02
+    },
+    {
+      "name": "fastmesh_simulate_pricing",
+      "job_id": "fastmesh.simulate.pricing",
+      "title": "Simulate-Pricing-Anything",
+      "description": "Price-elasticity demand curve simulator maximizing gross profit and emitting a 3-tier Good/Better/Best packaging grid.",
+      "url": "https://simprice.fastmesh.dev",
+      "price_usd": 0.045
+    },
+    {
+      "name": "fastmesh_score_api_latency",
+      "job_id": "fastmesh.score.api_latency",
+      "title": "Score-API-Latency-Anything",
+      "description": "Multi-sample SSRF-guarded HTTP latency profiler measuring min/p50/p95/max/jitter and Apdex SLA compliance.",
+      "url": "https://apilatency.fastmesh.dev",
+      "price_usd": 0.02
+    },
+    {
+      "name": "fastmesh_verify_ssl_chain",
+      "job_id": "fastmesh.verify.ssl_chain",
+      "title": "Verify-SSL-Chain-Anything",
+      "description": "Live TLS handshake, protocol version, SAN domain match, issuer, and certificate expiration countdown verifier.",
+      "url": "https://sslchain.fastmesh.dev",
+      "price_usd": 0.018
+    },
+    {
+      "name": "fastmesh_spy_shopify",
+      "job_id": "fastmesh.spy.shopify",
+      "title": "Spy-AnyShopify",
+      "description": "Live Shopify storefront intelligence extracting /products.json catalog pricing, theme fingerprint, and installed SaaS app stack.",
+      "url": "https://spyshopify.fastmesh.dev",
+      "price_usd": 0.035
+    },
+    {
+      "name": "fastmesh_find_amazon_gap",
+      "job_id": "fastmesh.find.amazon_gap",
+      "title": "Find-AnyAmazonGap",
+      "description": "Amazon FBA niche gap analyzer computing referral/FBA fee waterfall, break-even ACOS, review moat gap, and unit margin opportunity score.",
+      "url": "https://amazongap.fastmesh.dev",
+      "price_usd": 0.055
+    },
+    {
+      "name": "fastmesh_extract_yt_hook",
+      "job_id": "fastmesh.extract.yt_hook",
+      "title": "Extract-AnyYTHook",
+      "description": "YouTube opening-15s hook analyzer & viral script framework extractor combining live oEmbed metadata with retention scoring.",
+      "url": "https://ythooks.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_mine_reddit_pain",
+      "job_id": "fastmesh.mine.reddit_pain",
+      "title": "Mine-AnyRedditPain",
+      "description": "Community pain-point miner scanning public Reddit & Hacker News threads to cluster pricing shocks, feature gaps, and willingness-to-pay wedges.",
+      "url": "https://redditpain.fastmesh.dev",
+      "price_usd": 0.03
+    },
+    {
+      "name": "fastmesh_score_producthunt",
+      "job_id": "fastmesh.score.producthunt",
+      "title": "Score-AnyLaunch",
+      "description": "Product Hunt launch readiness grader scoring tagline punch, launch-day competition, waitlist upvote velocity, and landing page conversion cues.",
+      "url": "https://phscore.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_clone_landing",
+      "job_id": "fastmesh.clone.landing",
+      "title": "Clone-AnyLanding",
+      "description": "Deconstructs any live SaaS landing page's conversion hierarchy and emits a clean, customizable semantic HTML5 wireframe & section blueprint.",
+      "url": "https://clonelp.fastmesh.dev",
+      "price_usd": 0.065
+    },
+    {
+      "name": "fastmesh_rewrite_cold_email",
+      "job_id": "fastmesh.rewrite.cold_email",
+      "title": "Rewrite-AnyColdEmail",
+      "description": "Audits cold outreach drafts for spam triggers, reading grade, pronoun balance, and CTA friction, emitting 3 high-reply rewritten variants.",
+      "url": "https://rewriteem.fastmesh.dev",
+      "price_usd": 0.02
+    },
+    {
+      "name": "fastmesh_generate_compare_page",
+      "job_id": "fastmesh.generate.compare_page",
+      "title": "Generate-AnyComparePage",
+      "description": "Builds SEO-ready 'Us vs Competitor' comparison matrix, FAQPage JSON-LD schema, and deployable HTML alternative landing page.",
+      "url": "https://comparepg.fastmesh.dev",
+      "price_usd": 0.06
+    },
+    {
+      "name": "fastmesh_build_lead_magnet",
+      "job_id": "fastmesh.build.lead_magnet",
+      "title": "Build-AnyLeadMagnet",
+      "description": "Generates a complete ICP-targeted diagnostic checklist, opt-in landing copy, scoring rubric, and 3-email post-download nurture sequence.",
+      "url": "https://leadmag.fastmesh.dev",
+      "price_usd": 0.05
+    },
+    {
+      "name": "fastmesh_audit_funnel",
+      "job_id": "fastmesh.audit.funnel",
+      "title": "Audit-AnyFunnel",
+      "description": "Conversion funnel math engine pinpointing step drop-offs, CAC/LTV payback, highest-leverage bottleneck stage, and +25% lift revenue impact.",
+      "url": "https://auditfun.fastmesh.dev",
+      "price_usd": 0.055
+    },
+    {
+      "name": "fastmesh_find_podcast_guest",
+      "job_id": "fastmesh.find.podcast_guest",
+      "title": "Find-AnyPodcastGuest",
+      "description": "Surfaces high-authority technical builders & domain experts via live GitHub/HN signals with episode angles and tailored interview prompts.",
+      "url": "https://podguest.fastmesh.dev",
+      "price_usd": 0.03
+    },
+    {
+      "name": "fastmesh_match_sponsor",
+      "job_id": "fastmesh.match.sponsor",
+      "title": "Match-AnySponsor",
+      "description": "Creator sponsorship rate-card & B2B sponsor matcher computing channel-calibrated CPMs, 4-issue bundle pricing, and sponsor ROAS math.",
+      "url": "https://matchspon.fastmesh.dev",
+      "price_usd": 0.045
+    },
+    {
+      "name": "fastmesh_track_price_drop",
+      "job_id": "fastmesh.track.price_drop",
+      "title": "Track-AnyPriceDrop",
+      "description": "Live URL price extractor (JSON-LD Offer, meta tags, text cues) with historical z-score drop detection and deterministic buy-trigger alerts.",
+      "url": "https://pricedrop.fastmesh.dev",
+      "price_usd": 0.02
+    },
+    {
+      "name": "fastmesh_monitor_changelog",
+      "job_id": "fastmesh.monitor.changelog",
+      "title": "Monitor-AnyChangelog",
+      "description": "Monitors SaaS changelog & release pages, hashing live snapshots, parsing semver/dates, and flagging breaking, pricing, or security updates.",
+      "url": "https://changelogs.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_score_github_repo",
+      "job_id": "fastmesh.score.github_repo",
+      "title": "Score-AnyGitHubRepo",
+      "description": "Deterministic GitHub repository diligence grader combining live repo API stats, recency decay, issue hygiene, fork ratio, and license risk.",
+      "url": "https://ghscore.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_extract_arxiv",
+      "job_id": "fastmesh.extract.arxiv",
+      "title": "Extract-AnyArxiv",
+      "description": "Live arXiv Atom XML parser & technical distiller extracting authors, quantitative benchmarks, method primitives, code signals, and takeaways.",
+      "url": "https://arxivxray.fastmesh.dev",
+      "price_usd": 0.03
+    },
+    {
+      "name": "fastmesh_find_mcp_server",
+      "job_id": "fastmesh.find.mcp_server",
+      "title": "Find-AnyMCPServer",
+      "description": "Discovers production Model Context Protocol servers via live GitHub search + curated index and emits ready-to-paste mcpServers JSON configs.",
+      "url": "https://findmcp.fastmesh.dev",
+      "price_usd": 0.02
+    },
+    {
+      "name": "fastmesh_benchmark_bazaar_card",
+      "job_id": "fastmesh.benchmark.bazaar_card",
+      "title": "Benchmark-AnyBazaarCard",
+      "description": "Marketplace card unit-economics benchmarker modeling cache-blended gross margin, undercut positioning, reliability EV, and optimal call price.",
+      "url": "https://cardbench.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_arbitrage_prediction",
+      "job_id": "fastmesh.arbitrage.prediction",
+      "title": "Arbitrage-AnyPrediction",
+      "description": "Cross-venue prediction market scanner computing fee-adjusted YES+NO synthetic arb spread, equal-payout stake splits, and half-Kelly sizing.",
+      "url": "https://predarb.fastmesh.dev",
+      "price_usd": 0.065
+    },
+    {
+      "name": "fastmesh_hunt_expired_domain",
+      "job_id": "fastmesh.hunt.expired_domain",
+      "title": "Hunt-AnyExpiredDomain",
+      "description": "Evaluates candidate/expiring domains via live RDAP & Wayback snapshot probes, TLD scarcity, brandability entropy, and wholesale flip band.",
+      "url": "https://expireddom.fastmesh.dev",
+      "price_usd": 0.035
+    },
+    {
+      "name": "fastmesh_verify_influencer",
+      "job_id": "fastmesh.verify.influencer",
+      "title": "Verify-AnyInfluencer",
+      "description": "Creator engagement forensics grading authentic audience share, comment-to-like bot anomalies, effective CPM, and fair sponsorship rate band.",
+      "url": "https://checkinf.fastmesh.dev",
+      "price_usd": 0.035
+    },
+    {
+      "name": "fastmesh_draft_rfp",
+      "job_id": "fastmesh.draft.rfp",
+      "title": "Draft-AnyRFP",
+      "description": "Enterprise RFP response generator compiling a requirements compliance matrix, phased delivery schedule, budget breakdown, and Markdown draft.",
+      "url": "https://draftrfp.fastmesh.dev",
+      "price_usd": 0.085
+    },
+    {
+      "name": "fastmesh_localize_storefront",
+      "job_id": "fastmesh.localize.storefront",
+      "title": "Localize-AnyStorefront",
+      "description": "Multi-market storefront localizer computing PPP-adjusted charm pricing, VAT/GST labels, local payment methods, and hreflang bundles.",
+      "url": "https://localizepage.fastmesh.dev",
+      "price_usd": 0.045
+    },
+    {
+      "name": "fastmesh_generate_llms_txt",
+      "job_id": "fastmesh.generate.llms_txt",
+      "title": "Generate-AnyLlmsTxt",
+      "description": "Inspects any domain's homepage, sitemap.xml, and MCP manifest to compile a spec-compliant /llms.txt index with token-budget verification.",
+      "url": "https://genllms.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_audit_checkout",
+      "job_id": "fastmesh.audit.checkout",
+      "title": "Audit-AnyCheckout",
+      "description": "Live checkout & payment page auditor checking express wallet coverage, HTTPS/HSTS trust headers, form friction, and recoverable GMV uplift.",
+      "url": "https://checkpay.fastmesh.dev",
+      "price_usd": 0.055
+    },
+    {
+      "name": "fastmesh_optimize_ad_copy",
+      "job_id": "fastmesh.optimize.ad_copy",
+      "title": "Optimize-AnyAdCopy",
+      "description": "Cross-platform paid ad copy grader checking character caps, policy risk, proof density, and generating 5 A/B-ready creative variants.",
+      "url": "https://optadcopy.fastmesh.dev",
+      "price_usd": 0.025
+    },
+    {
+      "name": "fastmesh_score_newsletter",
+      "job_id": "fastmesh.score.newsletter",
+      "title": "Score-AnyNewsletter",
+      "description": "Newsletter deliverability & open-rate grader analyzing subject punch, spam density, readability, link ratio, and live SPF/DMARC signals.",
+      "url": "https://newsscore.fastmesh.dev",
+      "price_usd": 0.02
+    },
+    {
+      "name": "fastmesh_detect_ai_text",
+      "job_id": "fastmesh.detect.ai_text",
+      "title": "Detect-AnyAIText",
+      "description": "Deterministic stylometric AI-text forensic analyzer measuring sentence burstiness CV, Shannon entropy, lexical diversity, and LLM cliche density.",
+      "url": "https://aidetect.fastmesh.dev",
+      "price_usd": 0.018
+    },
+    {
+      "name": "fastmesh_synthesize_case_study",
+      "job_id": "fastmesh.synthesize.case_study",
+      "title": "Synthesize-AnyCaseStudy",
+      "description": "Transforms raw customer metrics into a complete B2B ROI case study with hard savings math, executive pull-quote, LinkedIn post, and slide bullets.",
+      "url": "https://casestudy.fastmesh.dev",
+      "price_usd": 0.065
+    },
+    {
+      "name": "fastmesh_orchestrate_swarm",
+      "job_id": "fastmesh.orchestrate.swarm",
+      "title": "Orchestrate-AnySwarm",
+      "description": "Deterministic multi-agent DAG scheduler computing Kahn topological waves, critical-path wall clock, concurrency speedup, and cost budget plan.",
+      "url": "https://orchswarm.fastmesh.dev",
+      "price_usd": 0.095
     }
   ]
 }
